@@ -11,16 +11,20 @@ body {
   padding: 0 20px;
 }
 
-input {
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="text"], .input-row input {
   padding: 6px 8px;
   font-size: 1rem;
-  width: 70%;
+  flex: 1;
 }
 
 button {
   padding: 6px 12px;
   font-size: 1rem;
-  margin-left: 8px;
   cursor: pointer;
 }
 
@@ -31,6 +35,25 @@ ul {
 }
 
 li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 8px 4px;
   border-bottom: 1px solid #eee;
+}
+
+li.done span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+li span {
+  flex: 1;
+}
+
+.del {
+  background: none;
+  border: none;
+  color: #c33;
+  font-weight: bold;
 }
