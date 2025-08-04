@@ -16,7 +16,7 @@ body {
   gap: 8px;
 }
 
-input[type="text"], .input-row input {
+.input-row input {
   padding: 6px 8px;
   font-size: 1rem;
   flex: 1;
@@ -26,6 +26,25 @@ button {
   padding: 6px 12px;
   font-size: 1rem;
   cursor: pointer;
+}
+
+.filters {
+  margin-top: 16px;
+  display: flex;
+  gap: 6px;
+}
+
+.filters button {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.filters button.active {
+  background: #2a5db0;
+  color: #fff;
+  border-color: #2a5db0;
 }
 
 ul {

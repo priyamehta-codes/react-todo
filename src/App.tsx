@@ -7,6 +7,8 @@ type Todo = {
   done: boolean
 }
 
+type Filter = 'all' | 'active' | 'completed'
+
 const STORAGE_KEY = 'react-todo:items'
 
 function loadTodos(): Todo[] {
@@ -21,6 +23,7 @@ function loadTodos(): Todo[] {
 function App() {
   const [todos, setTodos] = useState<Todo[]>(loadTodos)
   const [text, setText] = useState('')
+  const [filter, setFilter] = useState<Filter>('all')
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
@@ -40,6 +43,12 @@ function App() {
     setTodos(todos.filter((t) => t.id !== id))
   }
 
+  const visible = todos.filter((t) => {
+    if (filter === 'active') return !t.done
+    if (filter === 'completed') return t.done
+    return true
+  })
+
   return (
     <div className="app">
       <h1>todos</h1>
@@ -52,8 +61,19 @@ function App() {
         />
         <button onClick={addTodo}>add</button>
       </div>
+      <div className="filters">
+        {(['all', 'active', 'completed'] as Filter[]).map((f) => (
+          <button
+            key={f}
+            className={filter === f ? 'active' : ''}
+            onClick={() => setFilter(f)}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
       <ul>
-        {todos.map((t) => (
+        {visible.map((t) => (
           <TodoItem
             key={t.id}
             text={t.text}
